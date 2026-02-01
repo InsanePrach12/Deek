@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'auth/welcome_screen.dart';
+import 'package:deek/services/auth_gate.dart';
 
 void main() async{
   await Supabase.initialize(
@@ -18,7 +18,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: "Deek",
-      home: WelcomeScreen(),
+      home: AuthGate(),
     );
   }
 }

@@ -1,4 +1,8 @@
+import 'package:deek/auth/signup_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:deek/home_screen.dart';
+import 'package:deek/services/auth_page.dart';
+
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -9,6 +13,27 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
+  final authPage=AuthPage();
+  void login() async{
+    final email = emailController.text;
+    final password = passwordController.text;
+    try{
+      await authPage.signInWithPasswordAndEmail(email, password);
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(
+            SnackBar(content: Text("Login successful!"),));
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>HomeScreen()));
+
+      }
+    }catch(e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(("Error $e"))));
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,6 +64,10 @@ class _LoginScreenState extends State<LoginScreen> {
                     SizedBox(height: height * 0.01),
                     TextField(
                       controller: emailController,
+                      style: const TextStyle(
+                        color: Colors.white,
+                      ),
+                      cursorColor: Colors.white,
                       decoration: InputDecoration(
                         labelText: 'Email',
                         border: OutlineInputBorder(
@@ -49,6 +78,10 @@ class _LoginScreenState extends State<LoginScreen> {
                     SizedBox(height: height * 0.02),
                     TextField(
                       controller: passwordController,
+                      style: const TextStyle(
+                        color: Colors.white,
+                      ),
+                      cursorColor: Colors.white,
                       obscureText: true,
                       decoration: InputDecoration(
                         labelText: 'Password',
@@ -75,7 +108,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     SizedBox(height: height * 0.02),
                     ElevatedButton(
-                      onPressed: () {},
+                      onPressed: login,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFF1A73E8),
                         minimumSize: const Size(double.infinity, 35),
@@ -109,7 +142,12 @@ class _LoginScreenState extends State<LoginScreen> {
                        style: TextStyle(color: Colors.white60),
                     ),
                      TextButton(
-                       onPressed: () {},
+                       onPressed: () {
+                         Navigator.push(
+                           context,
+                           MaterialPageRoute(builder: (context) => SignupScreen()),
+                         );
+                       },
                     child:const Text(
                       'Signup !',
                       style: TextStyle(

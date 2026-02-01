@@ -1,5 +1,6 @@
 import 'package:deek/auth/login_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:deek/auth/signup_screen.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
@@ -17,7 +18,7 @@ class WelcomeScreen extends StatelessWidget {
             child: Column(
             
               children: [
-                    SizedBox(height:height*0.35),
+                    SizedBox(height:height*0.30),
                     SizedBox(
                       //width: 200,
                       height: 80,
@@ -59,7 +60,12 @@ class WelcomeScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
-                    onPressed: () {},
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => SignupScreen()),
+                      );
+                    },
                     child: const Text('Create an account',
                     style: TextStyle(
                       color: Colors.white
