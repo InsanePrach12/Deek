@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:deek/services/auth_gate.dart';
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
