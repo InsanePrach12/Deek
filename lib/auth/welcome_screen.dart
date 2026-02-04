@@ -18,12 +18,12 @@ class WelcomeScreen extends StatelessWidget {
             child: Column(
             
               children: [
-                    SizedBox(height:height*0.30),
-                    SizedBox(
-                      //width: 200,
-                      height: 80,
-                      child: Image.asset('assets/logo.png'),
-                    ),
+                SizedBox(height:height*0.30),
+                SizedBox(
+                  //width: 200,
+                  height: 80,
+                  child: Image.asset('assets/logo.png'),
+                ),
             
                 SizedBox(height: height * 0.015),
                 const Text(

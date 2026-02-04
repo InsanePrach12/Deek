@@ -1,3 +1,4 @@
+import 'package:deek/utils/mytxtfield.dart';
 import 'package:flutter/material.dart';
 import 'package:deek/services/auth_page.dart';
 import 'package:deek/home_screen.dart';
@@ -55,9 +56,11 @@ class _SignupScreenState extends State<SignupScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 40),
           child: Column(
             children:[
-              Image.asset(
-                'assets/logo.png',
-                height: height*0.35,
+              SizedBox(height: height*0.2,),
+              SizedBox(
+                //width: 200,
+                height: 80,
+                child: Image.asset('assets/logo.png'),
               ),
               SizedBox(height: height * 0.01),
               Align(
@@ -71,49 +74,11 @@ class _SignupScreenState extends State<SignupScreen> {
                 ),
               ),
               SizedBox(height: height * 0.01),
-              TextField(
-                controller: emailController,
-                style: const TextStyle(
-                  color: Colors.white,
-                ),
-                cursorColor: Colors.white,
-                decoration: InputDecoration(
-                  labelText: 'Email',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                ),
-              ),
+              mytextfield(controller: emailController, hintText: "Email", obscuretext: false),
               SizedBox(height: height * 0.02),
-              TextField(
-                controller: passwordController,
-                style: const TextStyle(
-                  color: Colors.white,
-                ),
-                cursorColor: Colors.white,
-                obscureText: true,
-                decoration: InputDecoration(
-                  labelText: 'Password',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                ),
-              ),
+              mytextfield(controller:passwordController, hintText: "Password", obscuretext: true),
               SizedBox(height: height * 0.02),
-              TextField(
-                controller: confirmPasswordController,
-                style: const TextStyle(
-                  color: Colors.white,
-                ),
-                cursorColor: Colors.white,
-                obscureText: true,
-                decoration: InputDecoration(
-                  labelText: 'Confirm Password',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                ),
-              ),
+              mytextfield(controller: confirmPasswordController, hintText: "Confirm Password", obscuretext: true),
 
               SizedBox(height: height * 0.02),
               ElevatedButton(
