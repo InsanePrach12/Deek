@@ -1,4 +1,5 @@
 import 'package:deek/auth/login_screen.dart';
+import 'package:deek/utils/myelevatedbutton.dart';
 import 'package:flutter/material.dart';
 import 'package:deek/auth/signup_screen.dart';
 
@@ -50,56 +51,13 @@ class WelcomeScreen extends StatelessWidget {
                 ),
                 ),
                 SizedBox(height: height * 0.03),
-                SizedBox(
-                  width: double.infinity,
-                  height: height*0.06,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF1A73E8),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => SignupScreen()),
-                      );
-                    },
-                    child: const Text('Create an account',
-                    style: TextStyle(
-                      color: Colors.white
-                    ),
-                    ),
-            
-                  ),
-                ),
-            
+
+                Myelevatedbutton(title: 'Create an account', onPressed: ()=>Navigator.pushNamed(context, '/Signup'), color: const Color(0xFF1A73E8), left: 5.0, right: 5.0,size: 55,),
+          
                 SizedBox(height: height * 0.01),
+
+                Myelevatedbutton(title:'I already have an account' , onPressed: ()=>Navigator.pushNamed(context,'/Login'), color:  const Color(0xFF1E293B), left: 5.0, right: 5.0,size:55)
             
-                SizedBox(
-                  width: double.infinity,
-                  height: height*0.06,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF1E293B),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => LoginScreen()),
-                        );
-                      },
-            
-                    child: const Text(
-                      'I already have an account',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                  ),
-                ),
               ],
             ),
           ),

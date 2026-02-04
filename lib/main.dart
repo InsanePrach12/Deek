@@ -1,3 +1,5 @@
+import 'package:deek/auth/login_screen.dart';
+import 'package:deek/auth/signup_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:deek/services/auth_gate.dart';
@@ -19,6 +21,10 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: "Deek",
       home: AuthGate(),
+      routes: {
+        '/Signup': (context)=> SignupScreen(),
+        '/Login':(context)=>LoginScreen()
+      },
     );
   }
 }

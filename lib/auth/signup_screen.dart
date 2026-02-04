@@ -86,7 +86,7 @@ class _SignupScreenState extends State<SignupScreen> {
               Mytxt(title: "CONFIRM PASSWORD",color: Color.fromARGB(255, 124, 139, 161),size: 14,alignment: Alignment.centerLeft,),
               mytextfield(controller: confirmPasswordController, hintText: "Confirm Password", obscuretext: true),
               SizedBox(height: height * 0.02),
-              Myelevatedbutton(title: 'Sign Up', onPressed:signUp, color:  const Color(0xFF1A73E8)),
+              Myelevatedbutton(title: 'Sign Up', onPressed:signUp, color:  const Color(0xFF1A73E8),left: 9.0,right: 9.0,size: 50,),
               SizedBox(height: height * 0.02),
               Mytxt(title: 'Or sign up with', color: Colors.white, size: 14,alignment: Alignment.center,),
               SizedBox(height: height * 0.08),
