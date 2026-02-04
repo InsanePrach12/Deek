@@ -1,3 +1,4 @@
+import 'package:deek/utils/myelevatedbutton.dart';
 import 'package:deek/utils/mytxt.dart';
 import 'package:deek/utils/mytxtfield.dart';
 import 'package:flutter/material.dart';
@@ -72,44 +73,22 @@ class _SignupScreenState extends State<SignupScreen> {
                     'Create your account',
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 18,
+                      fontSize: 21,
+                      fontWeight:FontWeight.bold 
                     ),
                   ),
                 ),
               ),
-              Mytxt(title: "EMAIL"),
+              Mytxt(title: "EMAIL",color: Color.fromARGB(255, 124, 139, 161),size: 14,alignment: Alignment.centerLeft,),
               mytextfield(controller: emailController, hintText: "Email", obscuretext: false),
-               Mytxt(title: "PASSWORD"),
+              Mytxt(title: "PASSWORD",color: Color.fromARGB(255, 124, 139, 161),size: 14,alignment: Alignment.centerLeft,),
               mytextfield(controller:passwordController, hintText: "Password", obscuretext: true),
-              Mytxt(title: "CONFIRM PASSWORD"),
+              Mytxt(title: "CONFIRM PASSWORD",color: Color.fromARGB(255, 124, 139, 161),size: 14,alignment: Alignment.centerLeft,),
               mytextfield(controller: confirmPasswordController, hintText: "Confirm Password", obscuretext: true),
               SizedBox(height: height * 0.02),
-              ElevatedButton(
-                onPressed: signUp,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF1A73E8),
-                  minimumSize: const Size(double.infinity, 35),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                ),
-                child: const Text(
-                  'Sign Up',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
+              Myelevatedbutton(title: 'Sign Up', onPressed:signUp, color:  const Color(0xFF1A73E8)),
               SizedBox(height: height * 0.02),
-              const Text(
-                'Or sign up with',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 12,
-                ),
-              ),
+              Mytxt(title: 'Or sign up with', color: Colors.white, size: 14,alignment: Alignment.center,),
               SizedBox(height: height * 0.08),
             ],
           ),
