@@ -1,3 +1,4 @@
+import 'package:deek/utils/mytxt.dart';
 import 'package:deek/utils/mytxtfield.dart';
 import 'package:flutter/material.dart';
 import 'package:deek/services/auth_page.dart';
@@ -56,30 +57,32 @@ class _SignupScreenState extends State<SignupScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 40),
           child: Column(
             children:[
-              SizedBox(height: height*0.2,),
+              SizedBox(height: height*0.15,),
               SizedBox(
                 //width: 200,
                 height: 80,
                 child: Image.asset('assets/logo.png'),
               ),
-              SizedBox(height: height * 0.01),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  'Create your account',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 18,
+              SizedBox(height: height * 0.07),
+              Padding(
+                padding: EdgeInsetsGeometry.all(8.0),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'Create your account',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 18,
+                    ),
                   ),
                 ),
               ),
-              SizedBox(height: height * 0.01),
+              Mytxt(title: "EMAIL"),
               mytextfield(controller: emailController, hintText: "Email", obscuretext: false),
-              SizedBox(height: height * 0.02),
+               Mytxt(title: "PASSWORD"),
               mytextfield(controller:passwordController, hintText: "Password", obscuretext: true),
-              SizedBox(height: height * 0.02),
+              Mytxt(title: "CONFIRM PASSWORD"),
               mytextfield(controller: confirmPasswordController, hintText: "Confirm Password", obscuretext: true),
-
               SizedBox(height: height * 0.02),
               ElevatedButton(
                 onPressed: signUp,

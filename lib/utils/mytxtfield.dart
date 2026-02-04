@@ -22,6 +22,7 @@ class mytextfield extends StatelessWidget{
             cursorColor: Colors.white,
             decoration: InputDecoration(
               border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide.none,
               ),
               fillColor: Color(0xFF1e293b),
