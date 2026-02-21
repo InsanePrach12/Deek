@@ -1,0 +1,50 @@
+import 'package:deek/utils/myelevatedbutton.dart';
+import 'package:deek/utils/mytxtfield.dart';
+import 'package:flutter/material.dart';
+class MyContainer extends StatelessWidget {
+  MyContainer({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final TextEditingController currentlocation = TextEditingController();
+    final TextEditingController destination = TextEditingController();
+    return Container(
+      height: 230,
+      width: 400,
+      margin: const EdgeInsets.all(16.0),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16.0),
+        border: Border.all(color: const Color(0xFF334155), width: 1),
+      ),
+    
+      child: Padding(
+        padding: const EdgeInsets.only(left: 16.0, right: 16.0, top: 16.0, bottom: 0.0),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                Icon(Icons.compass_calibration_outlined, color: Colors.white),
+                Expanded(child: Opacity(opacity: 0.8, child: mytextfield(controller: currentlocation, hintText: 'Enter Your Current Location', obscuretext: false)))
+              ],
+            ),
+            Row(
+              children: [
+                Icon(Icons.compare_arrows, color: Colors.white),
+                Expanded(child: Opacity(opacity: 0.8, child: mytextfield(controller: destination, hintText: 'Enter Destination', obscuretext: false)))
+              ],
+            ),
+            SizedBox(height: 20),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Expanded(child: Opacity(opacity: 0.8, child: Myelevatedbutton(title:'Cheapest', onPressed:(){} , color:const Color.fromARGB(255, 28, 36, 54) , left: 10, right: 10, size: 40))),
+                Expanded(child: Opacity(opacity: 0.8, child: Myelevatedbutton(title:'Fastest', onPressed:(){} , color:Color.fromARGB(255, 28, 36, 54) , left: 10, right: 10, size: 40))),
+                
+          ],
+        ),
+          ],
+            ),
+      ),
+    );
+  }
+}

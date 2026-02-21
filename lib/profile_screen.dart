@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -13,8 +14,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
   int takaSaved = 0;
 
   // Username and Email placeholders
-  String username = "";
-  String email = "";
+  String username = "Name";
+  String email = "No email";
 
   @override
   void initState() {
@@ -28,6 +29,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     return Scaffold(
       backgroundColor: const Color(0xFF0F172A),
+      appBar: AppBar(
+        backgroundColor: const Color(0xFF0F172A),
+        elevation: 0,
+        title: const Text("Profile"
+        ),
+        leading: IconButton(onPressed: () => Navigator.pushNamed(context, '/HomeScreen'), icon: const Icon(Icons.arrow_back, color: Colors.white)),
+      ),
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.06),
@@ -37,9 +45,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
               // Profile Avatar
               const CircleAvatar(
-                radius: 50,
+                radius: 70,
                 backgroundColor: Color(0xFF1E293B),
-                child: Icon(Icons.person, size: 50, color: Colors.white54),
+                child: Icon(Icons.person, size: 50, color: Colors.white),
               ),
               const SizedBox(height: 15),
 
@@ -105,13 +113,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 iconColor: Colors.red,
                 title: "Log Out",
                 onTap: () {
-                  // TODO: Add logout functionality
+                  
                 },
               ),
               SizedBox(height: screenHeight * 0.08),
 
               // About App Button
-              Container(
+              SizedBox(
                 width: screenWidth * 0.7,
                 height: screenHeight * 0.07,
                 child: TextButton(

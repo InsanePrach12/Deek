@@ -1,3 +1,4 @@
+import 'package:deek/utils/mycontainer.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -9,7 +10,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-	Future<void> _signOut() async {
+	Future<void> signOut() async {
 		try {
 			await Supabase.instance.client.auth.signOut();
 			Navigator.pushReplacementNamed(context, '/Login');
@@ -33,7 +34,7 @@ class _HomeScreenState extends State<HomeScreen> {
 					Padding(
 						padding: const EdgeInsets.all(16.0),
 						child: ElevatedButton(
-							onPressed: _signOut,
+							onPressed: signOut,
 							style: ElevatedButton.styleFrom(
 								backgroundColor: Colors.red,
 								foregroundColor: Colors.white,
@@ -41,16 +42,40 @@ class _HomeScreenState extends State<HomeScreen> {
 							child: const Text('Sign Out'),
 						),
 					),
+					GestureDetector(
+						onTap: () {
+							// Navigate to profile screen
+							Navigator.pushNamed(context, '/Profile');
+							
+							},
+							child: Container(
+							width: 40,
+							height: 40,
+							margin: const EdgeInsets.only(right: 16.0),
+							decoration: BoxDecoration(
+								color: Colors.white,
+								borderRadius: BorderRadius.circular(20),
+							),
+							child: const Icon(Icons.person, color: Color(0xFF0F172A)),
+							),
+						)
+
 				],
 			),
-			body: const Center(
-				child: Text(
-					"Welcome to Deek!",
-					style: TextStyle(
-						color: Colors.white,
-						fontSize: 24,
-						fontWeight: FontWeight.bold,
-					),
+			body: Center(
+				child: Column(
+				  children: [
+            MyContainer(),
+            SizedBox(height: 20),
+				    Text(
+				    	"Welcome to Deek!",
+				    	style: TextStyle(
+				    		color: Colors.white,
+				    		fontSize: 24,
+				    		fontWeight: FontWeight.bold,
+				    	),
+				    ),
+				  ],
 				),
 			),
 		);
