@@ -2,12 +2,15 @@ import 'package:deek/utils/myelevatedbutton.dart';
 import 'package:deek/utils/mytxtfield.dart';
 import 'package:flutter/material.dart';
 class MyContainer extends StatelessWidget {
-  MyContainer({super.key});
+  final currentlocation;
+  final destination;
+  MyContainer({
+    required this.currentlocation,
+    required this.destination
+  });
 
   @override
   Widget build(BuildContext context) {
-    final TextEditingController currentlocation = TextEditingController();
-    final TextEditingController destination = TextEditingController();
     return Container(
       height: 230,
       width: 400,

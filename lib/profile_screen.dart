@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -32,9 +31,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
       appBar: AppBar(
         backgroundColor: const Color(0xFF0F172A),
         elevation: 0,
-        title: const Text("Profile"
+        title: const Text("Profile"),
+        leading: IconButton(
+          onPressed: () => Navigator.pushNamed(context, '/HomeScreen'),
+          icon: const Icon(Icons.arrow_back, color: Colors.white),
         ),
-        leading: IconButton(onPressed: () => Navigator.pushNamed(context, '/HomeScreen'), icon: const Icon(Icons.arrow_back, color: Colors.white)),
       ),
       body: SafeArea(
         child: Padding(
@@ -65,10 +66,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               // Email
               Text(
                 email,
-                style: const TextStyle(
-                  color: Colors.white70,
-                  fontSize: 14,
-                ),
+                style: const TextStyle(color: Colors.white70, fontSize: 14),
               ),
               const SizedBox(height: 30),
 
@@ -112,9 +110,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 icon: Icons.logout,
                 iconColor: Colors.red,
                 title: "Log Out",
-                onTap: () {
-                  
-                },
+                onTap: () {},
               ),
               SizedBox(height: screenHeight * 0.08),
 
@@ -126,11 +122,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   onPressed: () {},
                   style: TextButton.styleFrom(
                     backgroundColor: const Color(0xFF1E293B),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(25),
+                    ),
                   ),
                   child: const Text(
                     "About App",
-                    style: TextStyle(color: Colors.white, fontWeight: FontWeight.w500),
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                 ),
               ),
@@ -144,17 +145,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 }
 
-
 /// Stat Card Widget
 
 class _StatCard extends StatelessWidget {
   final String title;
   final String value;
 
-  const _StatCard({
-    required this.title,
-    required this.value,
-  });
+  const _StatCard({required this.title, required this.value});
 
   @override
   Widget build(BuildContext context) {
@@ -194,7 +191,6 @@ class _StatCard extends StatelessWidget {
   }
 }
 
-
 /// Settings Tile Widget
 
 class _SettingsTile extends StatelessWidget {
@@ -231,7 +227,11 @@ class _SettingsTile extends StatelessWidget {
           ),
         ),
         trailing: icon != Icons.logout
-            ? const Icon(Icons.arrow_forward_ios, color: Colors.white54, size: 18)
+            ? const Icon(
+                Icons.arrow_forward_ios,
+                color: Colors.white54,
+                size: 18,
+              )
             : null,
         onTap: onTap,
       ),
