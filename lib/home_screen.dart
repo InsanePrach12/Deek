@@ -30,6 +30,7 @@ class _HomeScreenState extends State<HomeScreen> {
   int? totalFare;
   bool loading = false;
   double _zoom = 12;
+  int _selectedIndex = 0;
 
   final List<Color> _segColors = const [
     Colors.greenAccent,
@@ -206,39 +207,6 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFF0F172A),
-      appBar: AppBar(
-        backgroundColor: const Color(0xFF0F172A),
-        elevation: 0,
-        actions: [
-          Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: ElevatedButton(
-              onPressed: signOut,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.red,
-                foregroundColor: Colors.white,
-              ),
-              child: const Text('Sign Out'),
-            ),
-          ),
-          GestureDetector(
-            onTap: () {
-              // Navigate to profile screen
-              Navigator.pushNamed(context, '/Profile');
-            },
-            child: Container(
-              width: 40,
-              height: 40,
-              margin: const EdgeInsets.only(right: 16.0),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: const Icon(Icons.person, color: Color(0xFF0F172A)),
-            ),
-          ),
-        ],
-      ),
       body: Stack(
         children: [
           // Map in background with dark tiles
@@ -265,7 +233,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
           SafeArea(
             child: Padding(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(8),
               child: MyContainer(
                 currentlocation: currentlocation,
                 destination: destination,
@@ -315,6 +283,31 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
             ),
+        ],
+      ),
+
+        bottomNavigationBar: BottomNavigationBar(
+        backgroundColor: const Color(0xFF0F172A),
+        selectedItemColor: Colors.white,
+        unselectedItemColor: Colors.grey,
+        currentIndex: _selectedIndex,
+        onTap: (index) {
+          setState(() => _selectedIndex = index);
+          if (index == 0) {
+            Navigator.pushNamed(context, '/Home');
+          } else if (index == 1) {
+            Navigator.pushNamed(context, '/Profile');
+          }
+        },
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'Profile',
+          ),
         ],
       ),
     );
