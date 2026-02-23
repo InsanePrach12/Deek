@@ -266,44 +266,10 @@ class _HomeScreenState extends State<HomeScreen> {
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // MyContainer provides the two text controllers
-                  MyContainer(
-                    currentlocation: currentlocation,
-                    destination: destination,
-                  ),
-                  const SizedBox(height: 10),
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: loading ? null : findMinimumFareRoute,
-                      child: Text(loading ? 'Finding...' : 'Find minimum fare'),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-
-                  // Original welcome content
-                  Expanded(
-                    child: Center(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: const [
-                          SizedBox(height: 20),
-                          Text(
-                            "Welcome to Deek!",
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 24,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
+              child: MyContainer(
+                currentlocation: currentlocation,
+                destination: destination,
+                onPressed:findMinimumFareRoute,
               ),
             ),
           ),

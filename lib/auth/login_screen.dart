@@ -75,6 +75,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 controller: emailController,
                 hintText: 'Email',
                 obscuretext: false,
+                enabled: true,
               ),
               Mytxt(
                 title: "PASSWORD",
@@ -86,6 +87,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 controller: passwordController,
                 hintText: 'Password',
                 obscuretext: true,
+                enabled: true,
               ),
               SizedBox(height: height * 0.02),
 

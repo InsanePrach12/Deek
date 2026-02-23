@@ -92,6 +92,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 controller: emailController,
                 hintText: "Email",
                 obscuretext: false,
+                enabled: true,
               ),
               Mytxt(
                 title: "PASSWORD",
@@ -103,6 +104,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 controller: passwordController,
                 hintText: "Password",
                 obscuretext: true,
+                enabled: true,
               ),
               Mytxt(
                 title: "CONFIRM PASSWORD",
@@ -114,6 +116,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 controller: confirmPasswordController,
                 hintText: "Confirm Password",
                 obscuretext: true,
+                enabled: true,
               ),
               SizedBox(height: height * 0.02),
               Myelevatedbutton(

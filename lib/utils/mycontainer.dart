@@ -4,9 +4,11 @@ import 'package:flutter/material.dart';
 class MyContainer extends StatelessWidget {
   final currentlocation;
   final destination;
+  final VoidCallback onPressed;
   MyContainer({
     required this.currentlocation,
-    required this.destination
+    required this.destination,
+    required this.onPressed,
   });
 
   @override
@@ -27,20 +29,20 @@ class MyContainer extends StatelessWidget {
             Row(
               children: [
                 Icon(Icons.compass_calibration_outlined, color: Colors.white),
-                Expanded(child: Opacity(opacity: 0.8, child: mytextfield(controller: currentlocation, hintText: 'Enter Your Current Location', obscuretext: false)))
+                Expanded(child: Opacity(opacity: 0.8, child: mytextfield(controller: currentlocation, hintText: 'Enter Your Current Location', obscuretext: false, enabled: false)))
               ],
             ),
             Row(
               children: [
                 Icon(Icons.compare_arrows, color: Colors.white),
-                Expanded(child: Opacity(opacity: 0.8, child: mytextfield(controller: destination, hintText: 'Enter Destination', obscuretext: false)))
+                Expanded(child: Opacity(opacity: 0.8, child: mytextfield(controller: destination, hintText: 'Enter Destination', obscuretext: false, enabled: false)))
               ],
             ),
             SizedBox(height: 20),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Expanded(child: Opacity(opacity: 0.8, child: Myelevatedbutton(title:'Cheapest', onPressed:(){} , color:const Color.fromARGB(255, 28, 36, 54) , left: 10, right: 10, size: 40))),
+                Expanded(child: Opacity(opacity: 0.8, child: Myelevatedbutton(title:'Cheapest', onPressed:onPressed , color:const Color.fromARGB(255, 28, 36, 54) , left: 10, right: 10, size: 40))),
                 Expanded(child: Opacity(opacity: 0.8, child: Myelevatedbutton(title:'Fastest', onPressed:(){} , color:Color.fromARGB(255, 28, 36, 54) , left: 10, right: 10, size: 40))),
                 
           ],
