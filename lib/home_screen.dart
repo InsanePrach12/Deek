@@ -274,7 +274,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   heroTag: 'zoom_in',
                   mini: true,
                   onPressed: _zoomIn,
-                  backgroundColor: Color(0xFF1e293b),
+                  backgroundColor: Color.fromARGB(255, 18, 23, 32),
                   child: const Icon(Icons.add, color: Colors.white),
                 ),
                 const SizedBox(height: 10),
@@ -282,7 +282,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   heroTag: 'zoom_out',
                   mini: true,
                   onPressed: _zoomOut,
-                  backgroundColor: Color(0xFF1e293b),
+                  backgroundColor: Color.fromARGB(255, 18, 23, 32),
                   child: const Icon(Icons.remove, color: Colors.white),
                 ),
               ],
@@ -296,7 +296,7 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(16),
-                color: Colors.black.withOpacity(0.85),
+                color: Colors.white.withOpacity(0.85),
                 child: Text(
                   'Total Fare: $totalFare',
                   textAlign: TextAlign.center,
@@ -311,7 +311,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
 
       bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: Color.fromARGB(255, 22, 29, 47),
+        backgroundColor: Color.fromARGB(255, 12, 15, 23),
         selectedItemColor: Colors.white,
         unselectedItemColor: Colors.grey,
         currentIndex: _selectedIndex,

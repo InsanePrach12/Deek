@@ -11,10 +11,12 @@ class SearchPage extends StatelessWidget {
     final findRoute = ModalRoute.of(context)!.settings.arguments as Function;
     return Scaffold(
       backgroundColor:const Color(0xFF0F172A) ,
-      body: MyContainer(currentlocation: currentlocation, destination: destination,
-       onPressed: (){
-      findRoute(currentlocation, destination);
-       Navigator.pop(context);},),
+      body: SafeArea(
+        child: MyContainer(currentlocation: currentlocation, destination: destination,
+         onPressed: (){
+        findRoute(currentlocation, destination);
+         Navigator.pop(context);},),
+      ),
       );
   }
 }
