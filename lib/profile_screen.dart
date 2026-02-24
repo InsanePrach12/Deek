@@ -1,3 +1,5 @@
+import 'package:deek/services/auth_gate.dart';
+import 'package:deek/services/auth_page.dart';
 import 'package:flutter/material.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -8,6 +10,19 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
+  final auth = AuthPage();
+  Future<void> signOut() async {
+    try {
+      await auth.signOut();
+      Navigator.pushReplacementNamed(context, '/Login');
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Error signing out: $error')));
+      }
+    }
+  }
   // Stats (fixed two cards)
   int trips = 0;
   int takaSaved = 0;
@@ -110,7 +125,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 icon: Icons.logout,
                 iconColor: Colors.red,
                 title: "Log Out",
-                onTap: () {},
+                onTap: signOut,
               ),
               SizedBox(height: screenHeight * 0.08),
 

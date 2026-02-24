@@ -18,7 +18,7 @@ class AuthPage {
       password: password,
     );
   }
- /* Future<void>signOut()async{
+  Future<void>signOut()async{
     return await _supabase.auth.signOut();
   }
 
@@ -27,5 +27,4 @@ class AuthPage {
     final user = session?.user;
     return user?.email;
   }
-*/
 }

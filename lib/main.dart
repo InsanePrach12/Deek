@@ -1,6 +1,7 @@
 import 'package:deek/auth/login_screen.dart';
 import 'package:deek/auth/signup_screen.dart';
 import 'package:deek/profile_screen.dart';
+import 'package:deek/search/searchpage.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:deek/services/auth_gate.dart';
@@ -27,6 +28,7 @@ class MyApp extends StatelessWidget {
         '/Login':(context)=>LoginScreen(),
         '/Profile':(context)=>ProfileScreen(),
         '/HomeScreen':(context)=>AuthGate(),
+        '/Search':(context)=>SearchPage(),
       },
     );
   }

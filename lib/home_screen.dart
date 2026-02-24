@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:deek/utils/mycontainer.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -18,8 +19,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  final TextEditingController currentlocation = TextEditingController();
-  final TextEditingController destination = TextEditingController();
   // Map / routing state
   final SupabaseService _supabaseService = SupabaseService();
   final RoutingService _routingService = RoutingService();
@@ -41,25 +40,13 @@ class _HomeScreenState extends State<HomeScreen> {
     Colors.pinkAccent,
     Colors.lightBlueAccent,
   ];
-  Future<void> signOut() async {
-    try {
-      await Supabase.instance.client.auth.signOut();
-      Navigator.pushReplacementNamed(context, '/Login');
-    } catch (error) {
-      if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Error signing out: $error')));
-      }
-    }
-  }
 
   void snack(String m) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
   }
 
-  Future<void> findMinimumFareRoute() async {
+  Future<void> findMinimumFareRoute(currentlocation,destination) async {
     final startName = currentlocation.text.trim();
     final destName = destination.text.trim();
 
@@ -234,10 +221,45 @@ class _HomeScreenState extends State<HomeScreen> {
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(8),
-              child: MyContainer(
-                currentlocation: currentlocation,
-                destination: destination,
-                onPressed:findMinimumFareRoute,
+              child: SingleChildScrollView(
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                child: Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(12.0),
+                      child: SizedBox(
+                        height: 50,
+                        width: double.infinity,
+                        child: GestureDetector(
+                          onTap: () => Navigator.pushNamed(
+                          context, '/Search',
+                          arguments: findMinimumFareRoute
+                          
+                          ),
+                          child: AbsorbPointer(
+                            child: CupertinoSearchTextField(
+                              placeholder: "Enter your location Location",
+                              placeholderStyle: const TextStyle(
+                                color: Colors.white70,
+                              ),
+                              style: TextStyle(color: Colors.white70),
+                              backgroundColor: Color(0xFF1e293b),
+                              prefixIcon: Icon(
+                                Icons.search,
+                                color: Colors.white70,
+                              ),
+                              suffixIcon: Icon(
+                                Icons.close,
+                                color: Colors.white70,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -252,14 +274,16 @@ class _HomeScreenState extends State<HomeScreen> {
                   heroTag: 'zoom_in',
                   mini: true,
                   onPressed: _zoomIn,
-                  child: const Icon(Icons.add),
+                  backgroundColor: Color(0xFF1e293b),
+                  child: const Icon(Icons.add, color: Colors.white),
                 ),
                 const SizedBox(height: 10),
                 FloatingActionButton(
                   heroTag: 'zoom_out',
                   mini: true,
                   onPressed: _zoomOut,
-                  child: const Icon(Icons.remove),
+                  backgroundColor: Color(0xFF1e293b),
+                  child: const Icon(Icons.remove, color: Colors.white),
                 ),
               ],
             ),
@@ -286,8 +310,8 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
 
-        bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: const Color(0xFF0F172A),
+      bottomNavigationBar: BottomNavigationBar(
+        backgroundColor: Color.fromARGB(255, 22, 29, 47),
         selectedItemColor: Colors.white,
         unselectedItemColor: Colors.grey,
         currentIndex: _selectedIndex,
@@ -300,14 +324,8 @@ class _HomeScreenState extends State<HomeScreen> {
           }
         },
         items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Home',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'Profile',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
       ),
     );
