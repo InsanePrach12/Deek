@@ -3,13 +3,17 @@ import '../utils/converters.dart';
 /// Implements graph algorithms for the Deek app.
 class Algorithms {
   /// Dijkstra algorithm to find the minimum fare path between two main IDs.
-  /// 
+  ///
   /// [start] - The ID of the starting location.
   /// [target] - The ID of the destination location.
   /// [routes] - A list of route maps containing 'starting_id', 'destination_id', and 'fare'.
-  /// 
+  ///
   /// Returns a Map with 'path' (list of IDs) and 'cost' (total fare), or null if no path exists.
-  static Map<String, dynamic>? dijkstraMain(int start, int target, List<Map<String, dynamic>> routes) {
+  static Map<String, dynamic>? dijkstraMain(
+    int start,
+    int target,
+    List<Map<String, dynamic>> routes,
+  ) {
     final graph = <int, List<Map<String, dynamic>>>{};
 
     for (final r in routes) {
@@ -17,9 +21,16 @@ class Algorithms {
       final v = asInt(r['destination_id']);
       final cost = asInt(r['fare']);
 
-      // Treat as undirected graph for fare calculation (matching original logic)
-      graph.putIfAbsent(u, () => <Map<String, dynamic>>[]).add({'to': v, 'cost': cost});
-      graph.putIfAbsent(v, () => <Map<String, dynamic>>[]).add({'to': u, 'cost': cost});
+      // Use directed edges since fare may differ by direction.  The path
+      // reconstruction in `findMinimumFareRoute` already queries the route row
+      // in the appropriate direction, so the algorithm must be consistent with
+      // that behaviour.  Treating the graph as undirected sometimes allowed the
+      // cheaper reverse-fare to be used, which produced a total cost that didn't
+      // match the segment list shown to the user.
+      graph.putIfAbsent(u, () => <Map<String, dynamic>>[]).add({
+        'to': v,
+        'cost': cost,
+      });
     }
 
     if (!graph.containsKey(start) || !graph.containsKey(target)) return null;

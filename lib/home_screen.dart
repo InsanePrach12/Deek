@@ -1,8 +1,5 @@
 import 'dart:math';
-import 'package:deek/utils/mycontainer.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
@@ -10,6 +7,10 @@ import 'services/supabase_service.dart';
 import 'services/routing_service.dart';
 import 'utils/map_utils.dart';
 import 'utils/algorithms.dart';
+
+import 'home/widgets/search_bar.dart' as home_widgets;
+import 'home/widgets/zoom_controls.dart';
+import 'home/widgets/route_breakdown_sheet.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -27,6 +28,8 @@ class _HomeScreenState extends State<HomeScreen> {
   List<Polyline> polylines = <Polyline>[];
   List<Marker> markers = <Marker>[];
   int? totalFare;
+  // store the most recent segment list so the fare pill can re‑show breakdown
+  List<Map<String, dynamic>>? _lastSegments;
   bool loading = false;
   double _zoom = 12;
   int _selectedIndex = 0;
@@ -46,7 +49,10 @@ class _HomeScreenState extends State<HomeScreen> {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
   }
 
-  Future<void> findMinimumFareRoute(currentlocation, destination) async {
+  Future<void> findMinimumFareRoute(
+    TextEditingController currentlocation,
+    TextEditingController destination,
+  ) async {
     final startName = currentlocation.text.trim();
     final destName = destination.text.trim();
 
@@ -86,8 +92,13 @@ class _HomeScreenState extends State<HomeScreen> {
       final newMarkers = <Marker>[];
       final boundsPts = <LatLng>[];
 
+      // collect data for bottom-sheet UI
+      final List<Map<String, dynamic>> segments = [];
+
       LatLng? lastArrivalPoint;
       int segIndex = 0;
+      String? lastSegmentName;
+      final Distance distanceCalc = const Distance();
 
       for (int i = 0; i < path.length - 1; i++) {
         final aId = path[i];
@@ -106,6 +117,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
         final startExact = await _supabaseService.getPoint(sId, sSub);
         final destExact = await _supabaseService.getPoint(dId, dSub);
+        final startNameExact =
+            await _supabaseService.getLocationName(sId, sSub) ?? startName;
+        final destNameExact =
+            await _supabaseService.getLocationName(dId, dSub) ?? destName;
 
         if (startExact == null || destExact == null) {
           snack("Missing location points for $aId or $bId");
@@ -113,6 +128,7 @@ class _HomeScreenState extends State<HomeScreen> {
         }
 
         if (lastArrivalPoint != null && lastArrivalPoint != startExact) {
+          // walking transfer between segments
           newPolys.addAll(
             createDashedLine(
               lastArrivalPoint,
@@ -122,10 +138,19 @@ class _HomeScreenState extends State<HomeScreen> {
           );
           boundsPts.add(lastArrivalPoint);
           boundsPts.add(startExact);
+
+          final walkDist = distanceCalc.as(
+            LengthUnit.Kilometer,
+            lastArrivalPoint,
+            startExact,
+          );
+          segments.add({'type': 'walk', 'distance': walkDist});
         } else if (lastArrivalPoint == null) {
+          // first point in the journey
           newMarkers.add(
             buildCustomMarker(startExact, Colors.blueAccent, "START"),
           );
+          segments.add({'type': 'start', 'name': startNameExact});
         }
 
         final segColor = _segColors[segIndex % _segColors.length];
@@ -146,14 +171,43 @@ class _HomeScreenState extends State<HomeScreen> {
           buildCustomMarker(destExact, segColor, "LEAVE ${i + 1}"),
         );
 
+        segments.add({
+          'type': 'ride',
+          'toName': destNameExact,
+          'fare': (row['fare'] as num).toInt(),
+        });
+
         lastArrivalPoint = destExact;
       }
 
+      // The analyzer thinks this can never be null here, but the check is
+      // semantically correct when the path has zero hops.  Leave it in for
+      // clarity and silence the lint.
       if (lastArrivalPoint != null) {
+        // ignore: unnecessary_null_comparison
         newMarkers.add(
           buildCustomMarker(lastArrivalPoint, Colors.redAccent, "END"),
         );
+        if (lastSegmentName != null) {
+          segments.add({'type': 'end', 'name': lastSegmentName});
+        }
       }
+
+      // cost comes directly from the dijkstra calculation above.  In the
+      // rare event that the cost computed by summing the individual segment
+      // fares differs, we'll still display the algorithm value but log both
+      // for debugging.
+      final segmentSum = segments
+          .where((e) => e['type'] == 'ride')
+          .fold<int>(0, (p, e) => p + (e['fare'] as int));
+      if (segmentSum != cost) {
+        // ignore: avoid_print
+        print(
+          'WARNING: algorithm cost $cost does not match segment sum $segmentSum',
+        );
+      }
+
+      _lastSegments = List<Map<String, dynamic>>.from(segments);
 
       setState(() {
         totalFare = cost;
@@ -170,55 +224,9 @@ class _HomeScreenState extends State<HomeScreen> {
         );
       }
 
-      // show results in a draggable bottom sheet instead of a snackbar
+      // show results in bottom sheet
       if (mounted && ModalRoute.of(context)?.isCurrent == true) {
-        showModalBottomSheet(
-          context: context,
-          isScrollControlled: true,
-          backgroundColor: Colors.transparent,
-          builder: (ctx) {
-            return GestureDetector(
-              onTap: () => Navigator.pop(ctx),// absorb taps inside
-              child: DraggableScrollableSheet(
-                // start at 40% of the screen height
-                initialChildSize: 0.4,
-                // prevent collapsing below 40% so it remains visible until dismissed
-                minChildSize: 0.4,
-                maxChildSize: 0.8,
-                builder: (context, scrollController) {
-                  return Container(
-                    decoration: const BoxDecoration(
-                      color: Color(0xFF1E293B),
-                      borderRadius: BorderRadius.vertical(
-                        top: Radius.circular(16),
-                      ),
-                    ),
-                    child: ListView(
-                      controller: scrollController,
-                      children: [
-                        ListTile(
-                          leading: const Icon(
-                              Icons.route_outlined, // Changed from Icons.route
-                              color: Colors.white,
-                            ),
-                          title: Text('Path: ${path.join(' → ')}',
-                              style: const TextStyle(
-                                  fontSize: 18, color: Colors.white)),
-                        ),
-                        ListTile(
-                          leading: const Icon(Icons.attach_money,color: Colors.white70,),
-                          title: Text('Fare: $cost',
-                              style: const TextStyle(
-                                  fontSize: 18, color: Colors.white)),
-                        ),
-                      ],
-                    ),
-                  );
-                },
-              ),
-            );
-          },
-        );
+        RouteBreakdownSheet.show(context, segments, cost);
       }
     } finally {
       setState(() => loading = false);
@@ -245,122 +253,139 @@ class _HomeScreenState extends State<HomeScreen> {
       backgroundColor: const Color(0xFF0F172A),
       body: Stack(
         children: [
-          // Map in background with dark tiles
-          FlutterMap(
-            mapController: mapController,
-            options: MapOptions(
-              initialCenter: const LatLng(24.8949, 91.8687),
-              initialZoom: _zoom,
-              onPositionChanged: (pos, _) {
-                if (pos.zoom != null) _zoom = pos.zoom!;
-              },
-            ),
-            children: [
-              TileLayer(
-                urlTemplate:
-                    'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
-                subdomains: const ['a', 'b', 'c', 'd'],
-                userAgentPackageName: 'com.example.deek',
-              ),
-              PolylineLayer(polylines: polylines),
-              MarkerLayer(markers: markers),
-            ],
-          ),
-
+          _buildMap(),
           SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.all(8),
-              child: SingleChildScrollView(
-                keyboardDismissBehavior:
-                    ScrollViewKeyboardDismissBehavior.onDrag,
-                child: Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(12.0),
-                      child: SizedBox(
-                        height: 50,
-                        width: double.infinity,
-                        child: GestureDetector(
-                          onTap: () => Navigator.pushNamed(
-                            context,
-                            '/Search',
-                            arguments: findMinimumFareRoute,
-                          ),
-                          child: AbsorbPointer(
-                            child: CupertinoSearchTextField(
-                              placeholder: "Enter your location Location",
-                              placeholderStyle: const TextStyle(
-                                color: Colors.white70,
-                              ),
-                              style: TextStyle(color: Colors.white70),
-                              backgroundColor: Color(0xFF1e293b),
-                              prefixIcon: Icon(
-                                Icons.search,
-                                color: Colors.white70,
-                              ),
-                              suffixIcon: Icon(
-                                Icons.close,
-                                color: Colors.white70,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-
-          // Zoom controls
-          Positioned(
-            right: 12,
-            bottom: totalFare != null ? 100 : 40,
             child: Column(
               children: [
-                FloatingActionButton(
-                  heroTag: 'zoom_in',
-                  mini: true,
-                  onPressed: _zoomIn,
-                  backgroundColor: Color.fromARGB(255, 18, 23, 32),
-                  child: const Icon(Icons.add, color: Colors.white),
-                ),
-                const SizedBox(height: 10),
-                FloatingActionButton(
-                  heroTag: 'zoom_out',
-                  mini: true,
-                  onPressed: _zoomOut,
-                  backgroundColor: Color.fromARGB(255, 18, 23, 32),
-                  child: const Icon(Icons.remove, color: Colors.white),
+                home_widgets.SearchBar(
+                  onTap: () => Navigator.pushNamed(
+                    context,
+                    '/Search',
+                    arguments: findMinimumFareRoute,
+                  ),
                 ),
               ],
             ),
           ),
-
-          // Bottom fare bar
-
+          ZoomControls(
+            onZoomIn: _zoomIn,
+            onZoomOut: _zoomOut,
+            showBelowFare: false, // fare shown as small floating pill
+          ),
+          if (totalFare != null) _buildFareBar(),
         ],
       ),
+      bottomNavigationBar: _buildBottomNav(),
+    );
+  }
 
-      bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: Color.fromARGB(255, 12, 15, 23),
-        selectedItemColor: Colors.white,
-        unselectedItemColor: Colors.grey,
-        currentIndex: _selectedIndex,
-        onTap: (index) {
-          setState(() => _selectedIndex = index);
-          if (index == 0) {
-            Navigator.pushNamed(context, '/Home');
-          } else if (index == 1) {
-            Navigator.pushNamed(context, '/Profile');
-          }
+  Widget _buildMap() => FlutterMap(
+    mapController: mapController,
+    options: MapOptions(
+      initialCenter: const LatLng(24.8949, 91.8687),
+      initialZoom: _zoom,
+      onPositionChanged: (pos, _) {
+        if (pos.zoom != null) _zoom = pos.zoom!;
+      },
+    ),
+    children: [
+      TileLayer(
+        urlTemplate:
+            'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
+        subdomains: const ['a', 'b', 'c', 'd'],
+        userAgentPackageName: 'com.example.deek',
+      ),
+      PolylineLayer(polylines: polylines),
+      MarkerLayer(markers: markers),
+    ],
+  );
+
+  Widget _buildFareBar() {
+    if (totalFare == null || _lastSegments == null)
+      return const SizedBox.shrink();
+
+    // Calculate transfer count: number of ride segments minus 1
+    final transfers =
+        (_lastSegments!.where((e) => e['type'] == 'ride').length - 1).clamp(
+          0,
+          999,
+        );
+
+    return Positioned(
+      left: 16,
+      bottom: 16,
+      child: GestureDetector(
+        onTap: () {
+          RouteBreakdownSheet.show(context, _lastSegments!, totalFare!);
         },
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
-        ],
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          decoration: BoxDecoration(
+            color: const Color(0xFF273049),
+            borderRadius: BorderRadius.circular(20),
+            boxShadow: const [
+              BoxShadow(
+                color: Colors.black26,
+                blurRadius: 4,
+                offset: Offset(0, 2),
+              ),
+            ],
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Cost with Taka icon
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Icons.currency_exchange,
+                    color: Colors.white,
+                    size: 16,
+                  ),
+                  const SizedBox(width: 4),
+                  Text(
+                    '৳$totalFare',
+                    style: const TextStyle(color: Colors.white, fontSize: 13),
+                  ),
+                ],
+              ),
+              const SizedBox(width: 12),
+              // Transfer count with car icon
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.local_taxi, color: Colors.white, size: 16),
+                  const SizedBox(width: 4),
+                  Text(
+                    '$transfers',
+                    style: const TextStyle(color: Colors.white, fontSize: 13),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
+
+  Widget _buildBottomNav() => BottomNavigationBar(
+    backgroundColor: const Color.fromARGB(255, 12, 15, 23),
+    selectedItemColor: Colors.white,
+    unselectedItemColor: Colors.grey,
+    currentIndex: _selectedIndex,
+    onTap: (index) {
+      setState(() => _selectedIndex = index);
+      if (index == 0) {
+        Navigator.pushNamed(context, '/Home');
+      } else if (index == 1) {
+        Navigator.pushNamed(context, '/Profile');
+      }
+    },
+    items: const [
+      BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+      BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+    ],
+  );
 }

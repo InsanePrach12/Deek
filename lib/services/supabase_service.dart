@@ -19,7 +19,9 @@ class SupabaseService {
   }
 
   Future<List<Map<String, dynamic>>> loadRoutesMainGraph() async {
-    final res = await db.from('Route').select('starting_id,destination_id,fare');
+    final res = await db
+        .from('Route')
+        .select('starting_id,destination_id,fare');
     return List<Map<String, dynamic>>.from(res as List);
   }
 
@@ -62,5 +64,21 @@ class SupabaseService {
     if (row['lat'] == null || row['lng'] == null) return null;
 
     return LatLng(asDouble(row['lat']), asDouble(row['lng']));
+  }
+
+  /// Return the display name for a location given its id/sub.
+  ///
+  /// Used in UI to label segments of the route.
+  Future<String?> getLocationName(int id, int sub) async {
+    final res = await db
+        .from('location_v')
+        .select('name')
+        .eq('id', id)
+        .eq('sub_id', sub)
+        .limit(1);
+
+    final list = res as List;
+    if (list.isEmpty) return null;
+    return list.first['name'] as String?;
   }
 }
