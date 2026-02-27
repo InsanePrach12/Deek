@@ -29,7 +29,6 @@ class mytextfield extends StatelessWidget{
               ),
               fillColor: Color(0xFF1e293b),
               filled: enabled,
-              hintText: hintText,
                   ),
                 ),
               );

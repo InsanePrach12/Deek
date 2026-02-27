@@ -11,6 +11,15 @@ class SearchPage extends StatelessWidget {
     final findRoute = ModalRoute.of(context)!.settings.arguments as Function;
     return Scaffold(
       backgroundColor:const Color(0xFF0F172A) ,
+      appBar: AppBar(
+        backgroundColor: const Color(0xFF0F172A),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        ),
+      ),
       body: SafeArea(
         child: MyContainer(currentlocation: currentlocation, destination: destination,
          onPressed: (){

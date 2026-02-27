@@ -46,7 +46,7 @@ class _HomeScreenState extends State<HomeScreen> {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
   }
 
-  Future<void> findMinimumFareRoute(currentlocation,destination) async {
+  Future<void> findMinimumFareRoute(currentlocation, destination) async {
     final startName = currentlocation.text.trim();
     final destName = destination.text.trim();
 
@@ -170,7 +170,56 @@ class _HomeScreenState extends State<HomeScreen> {
         );
       }
 
-      snack("Main path: ${path.join(" → ")} | Fare: $cost");
+      // show results in a draggable bottom sheet instead of a snackbar
+      if (mounted && ModalRoute.of(context)?.isCurrent == true) {
+        showModalBottomSheet(
+          context: context,
+          isScrollControlled: true,
+          backgroundColor: Colors.transparent,
+          builder: (ctx) {
+            return GestureDetector(
+              onTap: () => Navigator.pop(ctx),// absorb taps inside
+              child: DraggableScrollableSheet(
+                // start at 40% of the screen height
+                initialChildSize: 0.4,
+                // prevent collapsing below 40% so it remains visible until dismissed
+                minChildSize: 0.4,
+                maxChildSize: 0.8,
+                builder: (context, scrollController) {
+                  return Container(
+                    decoration: const BoxDecoration(
+                      color: Color(0xFF1E293B),
+                      borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(16),
+                      ),
+                    ),
+                    child: ListView(
+                      controller: scrollController,
+                      children: [
+                        ListTile(
+                          leading: const Icon(
+                              Icons.route_outlined, // Changed from Icons.route
+                              color: Colors.white,
+                            ),
+                          title: Text('Path: ${path.join(' → ')}',
+                              style: const TextStyle(
+                                  fontSize: 18, color: Colors.white)),
+                        ),
+                        ListTile(
+                          leading: const Icon(Icons.attach_money,color: Colors.white70,),
+                          title: Text('Fare: $cost',
+                              style: const TextStyle(
+                                  fontSize: 18, color: Colors.white)),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            );
+          },
+        );
+      }
     } finally {
       setState(() => loading = false);
     }
@@ -233,9 +282,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         width: double.infinity,
                         child: GestureDetector(
                           onTap: () => Navigator.pushNamed(
-                          context, '/Search',
-                          arguments: findMinimumFareRoute
-                          
+                            context,
+                            '/Search',
+                            arguments: findMinimumFareRoute,
                           ),
                           child: AbsorbPointer(
                             child: CupertinoSearchTextField(
@@ -290,23 +339,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
 
           // Bottom fare bar
-          if (totalFare != null)
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(16),
-                color: Colors.white.withOpacity(0.85),
-                child: Text(
-                  'Total Fare: $totalFare',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            ),
+
         ],
       ),
 

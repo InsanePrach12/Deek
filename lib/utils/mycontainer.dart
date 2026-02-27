@@ -26,6 +26,7 @@ class _MyContainerState extends State<MyContainer> {
       width: 400,
       margin: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
+        color: const Color(0xFF1E293B),
         borderRadius: BorderRadius.circular(16.0),
         border: Border.all(color: const Color(0xFF334155), width: 1),
       ),
@@ -33,7 +34,7 @@ class _MyContainerState extends State<MyContainer> {
         padding: const EdgeInsets.only(
           left: 16.0,
           right: 16.0,
-          top: 16.0,
+          top: 2.0,
           bottom: 0.0,
         ),
         child: Column(
@@ -42,14 +43,22 @@ class _MyContainerState extends State<MyContainer> {
               children: [
                 Icon(Icons.compass_calibration_outlined, color: Colors.white),
                 Expanded(
-                  child: Opacity(
-                    opacity: 0.8,
-                    child: mytextfield(
-                      controller: widget.currentlocation,
-                      hintText: 'Enter Your Current Location',
-                      obscuretext: false,
-                      enabled: false,
+                  child: TextField(
+                    controller: widget.currentlocation,
+                    style: TextStyle(color: Colors.white),
+                    cursorColor: Colors.white,
+                    decoration: InputDecoration(
+                      hintText: "Enter Your Current Location",
+                      hintStyle: TextStyle(color: const Color(0xFFB0B8C4)),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide: BorderSide.none,
+                      ),
+                      fillColor: Color(0xFF1e293b),
+                      filled: true,
                     ),
+                    obscureText: false,
+                    enabled: true,
                   ),
                 ),
               ],
@@ -58,14 +67,22 @@ class _MyContainerState extends State<MyContainer> {
               children: [
                 Icon(Icons.compare_arrows, color: Colors.white),
                 Expanded(
-                  child: Opacity(
-                    opacity: 0.8,
-                    child: mytextfield(
-                      controller: widget.destination,
-                      hintText: 'Enter Destination',
-                      obscuretext: false,
-                      enabled: false,
+                  child: TextField(
+                    controller: widget.destination,
+                    style: TextStyle(color: Colors.white),
+                    cursorColor: Colors.white,
+                    decoration: InputDecoration(
+                      hintText: "Enter Your Destination",
+                      hintStyle: TextStyle(color: const Color(0xFFB0B8C4)),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide: BorderSide.none,
+                      ),
+                      fillColor: Color(0xFF1e293b),
+                      filled: true,
                     ),
+                    obscureText: false,
+                    enabled: true,
                   ),
                 ),
               ],
