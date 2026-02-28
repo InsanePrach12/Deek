@@ -18,6 +18,25 @@ class SupabaseService {
     return asInt(list.first['id']);
   }
 
+  /// Search location names from location_v for autocomplete suggestions.
+  /// Only returns main locations (sub_id = 0) and limits to [limit] results.
+  Future<List<String>> searchLocations(String query, {int limit = 6}) async {
+    if (query.trim().isEmpty) return [];
+
+    final res = await db
+        .from('location_v')
+        .select('name')
+        .ilike('name', '%$query%')
+        .eq('sub_id', 0)
+        .limit(limit);
+
+    final list = res as List;
+    return list
+        .map((row) => row['name'] as String? ?? '')
+        .where((name) => name.isNotEmpty)
+        .toList();
+  }
+
   Future<List<Map<String, dynamic>>> loadRoutesMainGraph() async {
     final res = await db
         .from('Route')
