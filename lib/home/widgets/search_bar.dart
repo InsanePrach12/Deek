@@ -18,7 +18,7 @@ class SearchBar extends StatelessWidget {
           onTap: onTap,
           child: AbsorbPointer(
             child: CupertinoSearchTextField(
-              placeholder: "Enter your location Location",
+              placeholder: "Enter Your Location",
               placeholderStyle: const TextStyle(color: Colors.white70),
               style: const TextStyle(color: Colors.white70),
               backgroundColor: const Color(0xFF1e293b),
