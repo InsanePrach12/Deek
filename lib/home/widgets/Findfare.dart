@@ -159,18 +159,18 @@ class FindFare {
       }
 
       if (lastArrivalPoint != null) {
-        // ignore: unnecessary_null_comparison
+        
         newMarkers.add(buildCustomMarker(lastArrivalPoint, Colors.redAccent, "END"));
-        if (lastSegmentName != null) {
-          segments.add({'type': 'end', 'name': lastSegmentName});
-        }
+      
+        segments.add({'type': 'end', 'name': lastSegmentName});
+        
       }
 
       final segmentSum = segments
           .where((e) => e['type'] == 'ride')
           .fold<int>(0, (p, e) => p + (e['fare'] as int));
       if (segmentSum != cost) {
-        // ignore: avoid_print
+        
         print('WARNING: algorithm cost $cost does not match segment sum $segmentSum');
       }
 
