@@ -1,4 +1,4 @@
-import 'package:deek/utils/location_field.dart';
+import 'package:deek/search/location_field.dart';
 import 'package:deek/utils/myelevatedbutton.dart';
 import 'package:flutter/material.dart';
 

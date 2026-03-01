@@ -1,4 +1,4 @@
-import 'package:deek/utils/mycontainer.dart';
+import 'package:deek/search/mycontainer.dart';
 import 'package:flutter/material.dart';
 class SearchPage extends StatelessWidget {
   final TextEditingController currentlocation = TextEditingController();

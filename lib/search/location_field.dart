@@ -1,5 +1,5 @@
 import 'package:deek/services/supabase_service.dart';
-import 'package:deek/utils/suggestion_list.dart';
+import 'package:deek/search/suggestion_list.dart';
 import 'package:flutter/material.dart';
 
 /// A self-contained text field that fetches location name suggestions

@@ -1,7 +1,7 @@
 import 'package:deek/home_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter/material.dart';
-import 'package:deek/auth/welcome_screen.dart';
+import 'package:deek/auth/auth/welcome_screen.dart';
 
 class AuthGate extends StatelessWidget {
   const AuthGate({super.key});

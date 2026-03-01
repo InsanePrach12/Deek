@@ -1,4 +1,4 @@
-import 'package:deek/auth/signup_screen.dart';
+import 'package:deek/auth/auth/signup_screen.dart';
 import 'package:deek/utils/mytxt.dart';
 import 'package:deek/utils/mytxtfield.dart';
 import 'package:flutter/material.dart';
