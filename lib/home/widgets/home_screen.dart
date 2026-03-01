@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
-import 'search/search_bar.dart' as home_widgets;
-import 'home/widgets/zoom_controls.dart';
-import 'home/widgets/route_breakdown_sheet.dart';
+import '../../search/search_bar.dart' as home_widgets;
+import 'zoom_controls.dart';
+import 'route_breakdown_sheet.dart';
 
 
 class HomeScreen extends StatefulWidget {

@@ -3,7 +3,7 @@ import 'package:deek/utils/mytxt.dart';
 import 'package:deek/utils/mytxtfield.dart';
 import 'package:flutter/material.dart';
 import 'package:deek/services/auth_page.dart';
-import 'package:deek/home_screen.dart';
+import 'package:deek/home/widgets/home_screen.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});

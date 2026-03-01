@@ -1,4 +1,4 @@
-import 'package:deek/home_screen.dart';
+import 'package:deek/home/widgets/home_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:deek/auth/auth/welcome_screen.dart';
