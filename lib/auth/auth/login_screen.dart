@@ -1,4 +1,5 @@
 import 'package:deek/auth/auth/signup_screen.dart';
+import 'package:deek/utils/myelevatedbutton.dart';
 import 'package:deek/utils/mytxt.dart';
 import 'package:deek/utils/mytxtfield.dart';
 import 'package:flutter/material.dart';
@@ -75,7 +76,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 controller: emailController,
                 hintText: 'Email',
                 obscuretext: false,
-                enabled: true,
               ),
               Mytxt(
                 title: "PASSWORD",
@@ -87,7 +87,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 controller: passwordController,
                 hintText: 'Password',
                 obscuretext: true,
-                enabled: true,
               ),
               SizedBox(height: height * 0.02),
 
@@ -102,23 +101,13 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ),
               SizedBox(height: height * 0.02),
-              ElevatedButton(
+              Myelevatedbutton(
+                title: 'Login',
                 onPressed: login,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF1A73E8),
-                  minimumSize: const Size(double.infinity, 35),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                ),
-                child: const Text(
-                  'Log in',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+                color: const Color(0xFF1A73E8),
+                left: 9.0,
+                right: 9.0,
+                size: 50,
               ),
               SizedBox(height: height * 0.02),
               const Text(

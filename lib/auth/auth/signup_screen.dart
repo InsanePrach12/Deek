@@ -91,7 +91,6 @@ class _SignupScreenState extends State<SignupScreen> {
                 controller: emailController,
                 hintText: "Email",
                 obscuretext: false,
-                enabled: true,
               ),
               Mytxt(
                 title: "PASSWORD",
@@ -103,7 +102,6 @@ class _SignupScreenState extends State<SignupScreen> {
                 controller: passwordController,
                 hintText: "Password",
                 obscuretext: true,
-                enabled: true,
               ),
               Mytxt(
                 title: "CONFIRM PASSWORD",
@@ -115,7 +113,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 controller: confirmPasswordController,
                 hintText: "Confirm Password",
                 obscuretext: true,
-                enabled: true,
+                
               ),
               SizedBox(height: height * 0.02),
               Myelevatedbutton(
@@ -134,6 +132,27 @@ class _SignupScreenState extends State<SignupScreen> {
                 alignment: Alignment.center,
               ),
               SizedBox(height: height * 0.08),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text(
+                    "Already have an account? ",
+                    style: TextStyle(color: Colors.white60),
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      Navigator.pushNamed(context, '/Login');
+                    },
+                    child: const Text(
+                      'Login',
+                      style: TextStyle(
+                        color: Colors.blueAccent,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ],
           ),
         ),

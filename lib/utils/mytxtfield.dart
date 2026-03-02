@@ -3,13 +3,11 @@ class mytextfield extends StatelessWidget{
   final controller;
   final String hintText;
   final bool obscuretext;
-  final bool enabled;
   const mytextfield({
     super.key,
     required this.controller,
     required this.hintText,
     required this.obscuretext,
-    required this.enabled,
     });
   @override
   Widget build(BuildContext context){
@@ -28,7 +26,8 @@ class mytextfield extends StatelessWidget{
                 borderSide: BorderSide.none,
               ),
               fillColor: Color(0xFF1e293b),
-              filled: enabled,
+              filled: true,
+              hintText: hintText,
                   ),
                 ),
               );
