@@ -125,12 +125,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 size: 50,
               ),
               SizedBox(height: height * 0.02),
-              Mytxt(
-                title: 'Or sign up with',
-                color: Colors.white,
-                size: 14,
-                alignment: Alignment.center,
-              ),
+
               SizedBox(height: height * 0.08),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,

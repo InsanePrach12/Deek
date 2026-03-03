@@ -17,14 +17,14 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // ── All routing logic lives here now ──────────────────────────────────────
+  
   final FindFare _findFare = FindFare();
 
   final mapController = MapController();
   double _zoom = 12;
   int _selectedIndex = 0;
 
-  // ── Thin wrapper: forwards call to FindFare, passing the State helpers ─────
+  
   Future<void> findMinimumFareRoute(
     TextEditingController currentlocation,
     TextEditingController destination,

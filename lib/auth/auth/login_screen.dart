@@ -110,10 +110,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 size: 50,
               ),
               SizedBox(height: height * 0.02),
-              const Text(
-                'Or sign in with',
-                style: TextStyle(color: Colors.white, fontSize: 12),
-              ),
+
               SizedBox(height: height * 0.08),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
