@@ -20,11 +20,13 @@ class SearchPage extends StatelessWidget {
           },
         ),
       ),
-      body: SafeArea(
-        child: MyContainer(currentlocation: currentlocation, destination: destination,
-         onPressed: (){
-        findRoute(currentlocation, destination);
-         Navigator.pop(context);},),
+      body: SingleChildScrollView(
+        child: SafeArea(
+          child: MyContainer(currentlocation: currentlocation, destination: destination,
+           onPressed: (){
+          findRoute(currentlocation, destination);
+           Navigator.pop(context);},),
+        ),
       ),
       );
   }

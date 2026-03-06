@@ -48,7 +48,7 @@ class _LocationFieldState extends State<LocationField> {
       return;
     }
     final results = await _supabase.searchLocations(query);
-    if (mounted) setState(() => _suggestions = results);
+    if (mounted && _focus.hasFocus) setState(() => _suggestions = results);
   }
 
   void _onSelect(String name) {

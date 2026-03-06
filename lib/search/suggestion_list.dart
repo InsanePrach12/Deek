@@ -24,12 +24,13 @@ class SuggestionList extends StatelessWidget {
           BoxShadow(color: Colors.black38, blurRadius: 6, offset: Offset(0, 3)),
         ],
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: suggestions.asMap().entries.map((entry) {
-          final isLast = entry.key == suggestions.length - 1;
+      child: ListView.builder(
+        shrinkWrap: true,
+        itemCount: suggestions.length,
+        itemBuilder: (context, index) {
+          final isLast = index == suggestions.length - 1;
           return InkWell(
-            onTap: () => onSelect(entry.value),
+            onTap: () => onSelect(suggestions[index]),
             borderRadius: isLast
                 ? const BorderRadius.vertical(bottom: Radius.circular(10))
                 : BorderRadius.zero,
@@ -45,12 +46,15 @@ class SuggestionList extends StatelessWidget {
                     ),
               child: Row(
                 children: [
-                  const Icon(Icons.location_on_outlined,
-                      color: Color(0xFF94A3B8), size: 16),
+                  const Icon(
+                    Icons.location_on_outlined,
+                    color: Color(0xFF94A3B8),
+                    size: 16,
+                  ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      entry.value,
+                      suggestions[index],
                       style: const TextStyle(color: Colors.white, fontSize: 14),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -59,7 +63,7 @@ class SuggestionList extends StatelessWidget {
               ),
             ),
           );
-        }).toList(),
+        },
       ),
     );
   }
